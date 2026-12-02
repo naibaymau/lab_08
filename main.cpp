@@ -20,6 +20,8 @@ int main() {
     
     cout << add_after(a,200,0) << " | ";
     print_list(a); cout << " " <<getLen(a) << endl;
+
+    remove_all(a);
     // END TODO
     return 0;
 }
