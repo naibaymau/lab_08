@@ -89,7 +89,7 @@ bool add_after(List*& L, int data, int val){
     int pos = 0;
     for (Node* p = L->pHead; p != nullptr; p=p->pNext){
         if (p->key == val) {
-            add_pos(L,data,pos);
+            add_pos(L,data,pos+1);
             return true;
         }
         pos++;
