@@ -4,7 +4,7 @@ Node* create_node(int data){
     return new Node{data,nullptr};
 }
 List* create_list(Node* p_node){
-    List* tempList;
+    List* tempList = new List;
     tempList->pHead = tempList->pTail = p_node;
     return tempList;
 }
