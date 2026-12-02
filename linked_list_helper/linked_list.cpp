@@ -61,14 +61,14 @@ bool add_pos(List*& L, int val, int pos){
     else if (pos >=0 && pos <= getLen(L)) {
         Node* newNode = create_node(val);
         for (Node* p = L->pHead; p != nullptr; p=p->pNext){
-            pos--;
             if (pos == 0){
                 Node* tempNode = p;
                 p = newNode;
                 p->pNext = tempNode;
-                return true;
             }
+            pos--;
         }
+        return true;
     }
     return false;
 }
