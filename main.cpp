@@ -10,8 +10,10 @@ List*a  = create_list(nullptr);
 int main() {
     // TODO
     for (int i = 0 ; i < 5; i++) add_head(a,i);
-    print_list(a);
+    print_list(a); cout << endl;
     cout << getLen(a);
+    add_pos(a,100,0);
+    print_list(a); cout << endl;
     // END TODO
     return 0;
 }
