@@ -74,7 +74,17 @@ bool add_pos(List*& L, int val, int pos){
     }
     return false;
 }
-bool add_before(List*& L, int data, int val);
+bool add_before(List*& L, int data, int val){
+    int pos = 0;
+    for (Node* p = L->pHead; p != nullptr; p=p->pNext){
+        if (p->key == val) {
+            add_pos(L,data,pos);
+            return true;
+        }
+        pos++;
+    }
+    return false;
+}
 bool add_after(List*& L, int data, int val);
 void remove_head(List*& L);
 void remove_tail(List*& L);
