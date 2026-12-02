@@ -49,3 +49,35 @@ void print_list(List* L){
         }
     }
 }
+
+int getLen(List *& L){
+    int res = 0;
+    for (Node* p = L->pHead; p!=nullptr; p=p->pNext) res++;
+    return res;
+}
+
+bool add_pos(List*& L, int val, int pos){
+    if (L == nullptr && pos == 0) return true;
+    else if (pos >=0 && pos <= getLen(L)) {
+        Node* newNode = create_node(val);
+        for (Node* p = L->pHead; p != nullptr; p=p->pNext){
+            if (pos == 0){
+                
+            }
+            pos--;
+        }
+    }
+    return true;
+}
+bool add_before(List*& L, int data, int val);
+bool add_after(List*& L, int data, int val);
+void remove_head(List*& L);
+void remove_tail(List*& L);
+void remove_pos(List*& L, int pos);
+void remove_all(List*& L);
+void remove_before(List* L, int val);
+void remove_after(List* L, int val);
+int count_elements(List* L);
+List* reverse_list(List* L);
+void remove_duplicate(List*& L);
+bool remove_element(List*& L, int val);

@@ -5,11 +5,13 @@
 
 using namespace std;
 
-
+List*a  = create_list(nullptr);
 
 int main() {
     // TODO
-
+    for (int i = 0 ; i < 5; i++) add_head(a,i);
+    print_list(a);
+    cout << getLen(a);
     // END TODO
     return 0;
 }
