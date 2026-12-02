@@ -12,7 +12,7 @@ int main() {
     for (int i = 0 ; i < 5; i++) add_head(a,i);
     print_list(a); cout << " "<< getLen(a) << endl;
 
-    cout << add_pos(a,100,0) << " | ";
+    cout << add_pos(a,100,1) << " | ";
     print_list(a); cout << " " <<getLen(a) << endl;
     // END TODO
     return 0;

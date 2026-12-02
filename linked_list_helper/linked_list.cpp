@@ -65,7 +65,7 @@ bool add_pos(List*& L, int val, int pos){
                 if (pos == 0){
                     Node* tempNode = p->pNext;
                     p->pNext = newNode;
-                    newNode = tempNode;
+                    newNode->pNext = tempNode;
                 }
                 pos--;
             }
