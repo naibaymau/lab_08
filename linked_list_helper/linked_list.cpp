@@ -58,8 +58,8 @@ int getLen(List *& L){
 
 bool add_pos(List*& L, int val, int pos){
     if (L == nullptr && pos == 0) return true;
-    else if (pos >=0 && pos <= getLen(L)-1) {
-        if (pos != 0 && pos != getLen(L)-1){
+    else if (pos >=0 && pos <= getLen(L)) {
+        if (pos != 0){
             Node* newNode = create_node(val);
             for (Node* p = L->pHead; p != nullptr; p=p->pNext){
                 if (pos == 0){
@@ -70,7 +70,6 @@ bool add_pos(List*& L, int val, int pos){
                 pos--;
             }
         } else if (pos == 0) add_head(L,val);
-        else add_tail(L,val);
         return true;
     }
     return false;
