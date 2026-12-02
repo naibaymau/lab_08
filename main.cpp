@@ -15,7 +15,7 @@ int main() {
     cout << add_pos(a,100,4) << " | ";
     print_list(a); cout << " " <<getLen(a) << endl;
     
-    cout << add_before(a,200,100) << " | ";
+    cout << add_before(a,200,4) << " | ";
     print_list(a); cout << " " <<getLen(a) << endl;
     // END TODO
     return 0;
