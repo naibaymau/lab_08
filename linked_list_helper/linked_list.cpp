@@ -10,23 +10,27 @@ List* create_list(Node* p_node){
 }
 bool add_head(List*& L, int data){
     Node* newNode = create_node(data);
-    if (L == nullptr || L->pHead == nullptr || L->pTail == nullptr) L = create_list(newNode);
-    else {
+    if (L == nullptr) L = create_list(newNode);
+    else if (L->pHead != nullptr && L->pTail != nullptr){
         Node* tempNode = L->pHead;
         L->pHead = newNode;
         L->pHead->pNext = tempNode;
         tempNode = nullptr;
+    } else {
+        L->pHead = L->pTail = newNode;
     }
     return true;
 }
 bool add_tail(List*& L, int data){
     Node* newNode = create_node(data);
-    if (L == nullptr || L->pHead == nullptr || L->pTail == nullptr) L = create_list(newNode);
-    else {
+    if (L == nullptr) L = create_list(newNode);
+    else if (L->pHead != nullptr && L->pTail != nullptr) {
         Node* tempNode = L->pTail;
         L->pTail = newNode;
         tempNode->pNext = newNode;
         tempNode = nullptr;
+    } else {
+        L->pHead = L->pTail = newNode;
     }
     return true;
 }
