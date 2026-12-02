@@ -10,23 +10,23 @@ List* create_list(Node* p_node){
 }
 bool add_head(List*& L, int data){
     Node* newNode = create_node(data);
-    if (L == nullptr) L = create_list(newNode);
+    if (L == nullptr || L->pHead == nullptr || L->pTail == nullptr) L = create_list(newNode);
     else {
         Node* tempNode = L->pHead;
         L->pHead = newNode;
         L->pHead->pNext = tempNode;
-        delete tempNode;
+        tempNode = nullptr;
     }
     return true;
 }
 bool add_tail(List*& L, int data){
     Node* newNode = create_node(data);
-    if (L == nullptr) L = create_list(newNode);
+    if (L == nullptr || L->pHead == nullptr || L->pTail == nullptr) L = create_list(newNode);
     else {
         Node* tempNode = L->pTail;
         L->pTail = newNode;
         tempNode->pNext = newNode;
-        delete tempNode;
+        tempNode = nullptr;
     }
     return true;
 }
@@ -40,7 +40,8 @@ void print_list(List* L){
                 std::cout << p->key;
                 first = true;
             }
-            std::cout << " " << p->key;
+            if (first != false) std::cout << " ";
+            std::cout << p->key;
         }
     }
 }
