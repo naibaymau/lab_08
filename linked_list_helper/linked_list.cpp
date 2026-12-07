@@ -52,6 +52,28 @@ void print_list(List* L){
 
 
 bool add_pos(List*& L, int val, int pos){
+    if (L == nullptr && pos == 0 )
+    {
+        add_head(L,val);
+        return 1;
+    }
+    if (pos <= getLen(L) && pos >= 0)
+    {
+        if (pos == 0) {add_head(L,val);return 1;}
+        if (pos == getLen(L)) {add_tail(L,val);return 1;}
+        Node*p = L->pHead;
+        Node*tempNode = nullptr;
+        Node*newNode = create_node(val);
+        for (p ; p != nullptr ; p = p->pNext){
+            if (pos == 0 ) break;
+            tempNode = p;
+            pos--;
+        }
+        tempNode->pNext = newNode;
+        newNode->pNext = p;
+        return 1;
+    }
+    return 0;
 }
 bool add_before(List*& L, int data, int val){
 }
