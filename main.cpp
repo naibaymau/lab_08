@@ -7,7 +7,7 @@ using namespace std;
 
 List*a  = create_list(nullptr);
 
-// g++ -std=c++17 -Wall -g -fsanitize=address,undefined -I linked_list_helper -I double_linked_list_helper -I stack_queue_helper main.cpp linked_list_helper/linked_list.cpp double_linked_list_helper/double_linked_list.cpp stack_queue_helper/stack_queue.cpp -o main ; ./main ; git add . ; git commit -m "DDD" ; git push
+// g++ -std=c++17 -Wall -g -I linked_list_helper -I double_linked_list_helper -I stack_queue_helper main.cpp linked_list_helper/linked_list.cpp double_linked_list_helper/double_linked_list.cpp stack_queue_helper/stack_queue.cpp -o main ; ./main ; git add . ; git commit -m "DDD" ; git push
 
 int main() {
     // TODO
