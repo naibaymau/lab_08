@@ -52,7 +52,7 @@ int main() {
     add_pos(a,1111,10);
     print_list(a); cout << " | "<< getLen(a) << endl;
 
-    add_before(a,2222,102);
+    add_before(a,2222,101);
     print_list(a); cout << " | "<< getLen(a) << endl;
 
     deleteList(a);
