@@ -33,6 +33,11 @@ bool add_head(List*& L, int data){
     return 1;
 }
 bool add_tail(List*& L, int data){
+    Node* newNode = create_node(data);
+    if (isEmpty(L)) {L = create_list(newNode);return 1;}
+    L->pTail->pNext = newNode;
+    L->pTail = newNode;
+    return 1;
 }
 void print_list(List* L){
     int c= 0;
