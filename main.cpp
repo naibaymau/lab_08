@@ -31,6 +31,7 @@ int main() {
 
     cout << isEmpty(a)<< endl;
     add_head(a,0);
+    cout << isEmpty(a) << " " << getLen(a) << endl;
 
     for (int i = 1 ; i < 5; i++) add_head(a,i);
     print_list(a); cout << " | "<< getLen(a) << endl;
