@@ -29,6 +29,9 @@ void deleteList(List *&L)
 int main() {
     // TODO
 
+    add_pos(a,91919,0);
+    print_list(a); cout << " | "<< getLen(a) << endl;
+
     cout << isEmpty(a) << " " << getLen(a) << " " << add_pos(a,99,1) << endl;
     add_pos(a,99,0);
 
