@@ -22,6 +22,7 @@ void print_list(List* L);
 
 
 int getLen(List*&L);
+bool checkEmpty(List L);
 
 bool add_pos(List*& L, int val, int pos);
 bool add_before(List*& L, int data, int val);
