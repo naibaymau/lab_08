@@ -28,9 +28,16 @@ void deleteList(List *&L)
 
 int main() {
     // TODO
-    for (int i = 0 ; i < 5; i++) add_head(a,i);
-    print_list(a); cout << " "<< getLen(a) << endl;
 
+    cout << isEmpty(a)<< endl;
+    add_head(a,0);
+
+    for (int i = 1 ; i < 5; i++) add_head(a,i);
+    print_list(a); cout << " | "<< getLen(a) << endl;
+
+    add_tail(a,101); 
+    print_list(a); cout << " | "<< getLen(a) << endl;
+    
 
     deleteList(a);
     // END TODO
