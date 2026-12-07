@@ -84,6 +84,7 @@ void remove_all(List*& L){
             delete tempNode;
             tempNode = nullptr;
         }
+        L = nullptr;
     }
 }
 void remove_before(List* L, int val){
