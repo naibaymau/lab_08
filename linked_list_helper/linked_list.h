@@ -14,15 +14,15 @@ struct List {
 };
 
 // TODO
+
+int getLen(List*&L);
+bool isEmpty(List *L);
+
 Node* create_node(int data);
 List* create_list(Node* p_node);
 bool add_head(List*& L, int data);
 bool add_tail(List*& L, int data);
 void print_list(List* L);
-
-
-int getLen(List*&L);
-bool checkEmpty(List L);
 
 bool add_pos(List*& L, int val, int pos);
 bool add_before(List*& L, int data, int val);

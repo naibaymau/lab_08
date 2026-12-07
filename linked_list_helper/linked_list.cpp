@@ -1,66 +1,50 @@
 #include "linked_list.h"
 
-Node* create_node(int data){
-    return new Node{data,nullptr};
-}
-List* create_list(Node* p_node){
-    List* tempList = new List;
-    tempList->pHead = tempList->pTail = p_node;
-    return tempList;
-}
-bool add_head(List*& L, int data){
-    Node* newNode = create_node(data);
-    if (L == nullptr) L = create_list(newNode);
-    else if (L->pHead != nullptr && L->pTail != nullptr){
-        Node* tempNode = L->pHead;
-        L->pHead = newNode;
-        L->pHead->pNext = tempNode;
-        tempNode = nullptr;
-    } else {
-        L->pHead = L->pTail = newNode;
+int getLen(List *& L)
+{
+    if (isEmpty(L)) return 0;
+    Node* p = L->pHead;
+    int res=0;
+    while (p!=nullptr)
+    {
+        res++;
+        p = p ->pNext;
     }
-    return true;
-}
-bool add_tail(List*& L, int data){
-    Node* newNode = create_node(data);
-    if (L == nullptr) L = create_list(newNode);
-    else if (L->pHead != nullptr && L->pTail != nullptr) {
-        Node* tempNode = L->pTail;
-        L->pTail = newNode;
-        tempNode->pNext = newNode;
-        tempNode = nullptr;
-    } else {
-        L->pHead = L->pTail = newNode;
-    }
-    return true;
-}
-void print_list(List* L){
-    if (L != nullptr){
-        if (L->pHead != nullptr && L->pTail != nullptr){
-            bool first = false;
-            Node*p;
-            for (p=L->pHead;p->pNext!=nullptr;p=p->pNext){
-                if (first != false) std::cout << " ";
-                std::cout << p->key;
-                first = true;
-            }
-            if (first != false) std::cout << " ";
-            std::cout << p->key;
-        }
-    }
-}
-
-int getLen(List *& L){
-    int res = 0;
-    for (Node* p = L->pHead; p!=nullptr; p=p->pNext) res++;
     return res;
 }
 
 bool isEmpty(List *L){
     if (L == nullptr) return 1;
-    else if (L->pHead == L->pTail && L->pHead == nullptr) return 1;
+    if (L->pHead == nullptr && L->pTail == nullptr) return 1;
     return 0;
 }
+
+Node* create_node(int data){
+    return new Node{data,nullptr};
+}
+List* create_list(Node* p_node){
+    return new List(p_node,p_node);
+}
+bool add_head(List*& L, int data){
+    Node* newNode = create_node(data);
+    if (isEmpty(L)) {create_list(newNode);return 1;}
+    newNode -> pNext = L->pHead;
+    L->pHead = newNode;
+    return 1;
+}
+bool add_tail(List*& L, int data){
+}
+void print_list(List* L){
+    int c= 0;
+    if (!isEmpty(L))
+        for (Node* p = L->pHead; p != nullptr; p = p->pNext)
+        {
+            if (c!=0) std::cout << " ";
+            std::cout << p->key;
+            c = 1;
+        }
+}
+
 
 bool add_pos(List*& L, int val, int pos){
 }
@@ -75,17 +59,6 @@ void remove_tail(List*& L){
 void remove_pos(List*& L, int pos){
 }
 void remove_all(List*& L){
-    if (!isEmpty(L))
-    {
-        Node* p = L->pHead;
-        while (p!= nullptr){
-            Node* tempNode = p;
-            p = p->pNext;
-            delete tempNode;
-            tempNode = nullptr;
-        }
-        L = nullptr;
-    }
 }
 void remove_before(List* L, int val){
 
