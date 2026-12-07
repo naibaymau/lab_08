@@ -23,7 +23,7 @@ Node* create_node(int data){
     return new Node{data,nullptr};
 }
 List* create_list(Node* p_node){
-    return new List(p_node,p_node);
+    return new List{p_node,p_node};
 }
 bool add_head(List*& L, int data){
     Node* newNode = create_node(data);
