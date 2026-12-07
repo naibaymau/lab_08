@@ -84,7 +84,7 @@ bool add_before(List*& L, int data, int val){
         {
             if (p->key == val)
             {
-                if (p = L->pHead) add_head(L,data);
+                if (p == L->pHead) add_head(L,data);
                 else {
                     Node* newNode = create_node(data);
                     newNode->pNext = p;
