@@ -75,6 +75,16 @@ void remove_tail(List*& L){
 void remove_pos(List*& L, int pos){
 }
 void remove_all(List*& L){
+    if (!isEmpty)
+    {
+        Node* p = L->pHead;
+        while (p!= nullptr){
+            Node* tempNode = p;
+            p = p->pNext;
+            delete tempNode;
+            tempNode = nullptr;
+        }
+    }
 }
 void remove_before(List* L, int val){
 
