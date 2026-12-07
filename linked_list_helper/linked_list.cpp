@@ -27,7 +27,7 @@ List* create_list(Node* p_node){
 }
 bool add_head(List*& L, int data){
     Node* newNode = create_node(data);
-    if (isEmpty(L)) {create_list(newNode);return 1;}
+    if (isEmpty(L)) {L = create_list(newNode);return 1;}
     newNode -> pNext = L->pHead;
     L->pHead = newNode;
     return 1;
