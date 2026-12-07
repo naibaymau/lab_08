@@ -76,6 +76,26 @@ bool add_pos(List*& L, int val, int pos){
     return 0;
 }
 bool add_before(List*& L, int data, int val){
+    if (!isEmpty(L))
+    {
+        Node*p = L->pHead;
+        Node*tempNode = nullptr;
+        for (p ; p != nullptr ; p = p -> pNext)
+        {
+            if (p->key == val)
+            {
+                if (p = L->pHead) add_head(L,data);
+                else {
+                    Node* newNode = create_node(data);
+                    newNode->pNext = p;
+                    tempNode->pNext = newNode;
+                }
+                return 1;
+            }
+            tempNode = p;
+        }
+    }
+    return false;
 }
 bool add_after(List*& L, int data, int val){
 }
