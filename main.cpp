@@ -49,6 +49,8 @@ int main() {
     print_list(a); cout << " | "<< getLen(a) << endl;
     add_pos(a,103,1);
     print_list(a); cout << " | "<< getLen(a) << endl;
+    add_pos(a,103,11);
+    print_list(a); cout << " | "<< getLen(a) << endl;
 
     deleteList(a);
     // END TODO
