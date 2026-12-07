@@ -29,7 +29,7 @@ void deleteList(List *&L)
 int main() {
     // TODO
 
-    cout << isEmpty(a)<< " " << getLen(a) endl;
+    cout << isEmpty(a)<< " " << getLen(a) << endl;
     add_head(a,0);
     cout << isEmpty(a) << " " << getLen(a) << endl;
 
