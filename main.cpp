@@ -14,9 +14,9 @@ int main() {
     for (int i = 0 ; i < 5; i++) add_head(a,i);
     print_list(a); cout << " "<< getLen(a) << endl;
 
-    cout << getLen(a) << endl;
 
     remove_all(a);
+    cout << getLen(a) << endl;
     // END TODO
     return 0;
 }
