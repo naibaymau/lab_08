@@ -14,7 +14,7 @@ DList* create_dlist(DNode* p_node) {
     return list;
 }
 
-static int count_dnodes(DList* L) {
+int count_dnodes(DList* L) {
     if (L == nullptr) {
         return 0;
     }
